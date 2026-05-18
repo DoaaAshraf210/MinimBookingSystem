@@ -1,0 +1,12 @@
+@if (loading.loading$ | async) {
+  <ngx-spinner
+    bdColor="#ffffffd0"
+    size="default"
+    color="#1a1a2e"
+    type="ball-fussion"
+    [fullScreen]="true"
+    ><p style="color: #1a1a2e; font-weight: bolder">Loading...</p></ngx-spinner
+  >
+}
+
+<router-outlet></router-outlet>

@@ -1,0 +1,225 @@
+<div class="register-container">
+  <h2 class="text-white mb-1">Guest Registration</h2>
+  <p class="text-muted small mb-4">Registration Form — Gaming Style Design</p>
+
+  <form [formGroup]="registrationForm" (ngSubmit)="AddUser()">
+    <div class="section-wrapper" formGroupName="personalInformation">
+      <h5 class="section-title">Personal Info</h5>
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <label class="form-label">Full Name</label>
+          <input
+            type="text"
+            class="form-control custom-input"
+            formControlName="fullName"
+            [class.is-invalid]="fullName?.invalid && fullName?.touched"
+          />
+          @if (fullName?.invalid && fullName?.touched) {
+            <div class="error-msg">
+              @if (fullName?.hasError('required')) {
+                <span>Full Name is required</span>
+              }
+              @if (fullName?.hasError('minlength')) {
+                <span>At least 3 characters required</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control custom-input"
+            formControlName="email"
+            [class.is-invalid]="email?.invalid && email?.touched"
+          />
+          @if (email?.invalid && email?.touched) {
+            <div class="error-msg">
+              @if (email?.hasError('required')) {
+                <span>Email is required</span>
+              }
+              @if (email?.hasError('email')) {
+                <span>Invalid email format</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">National ID</label>
+          <input
+            type="text"
+            class="form-control custom-input"
+            formControlName="nationalId"
+            [class.is-invalid]="nationalId?.invalid && nationalId?.touched"
+          />
+          @if (nationalId?.invalid && nationalId?.touched) {
+            <div class="error-msg">
+              @if (nationalId?.hasError('required')) {
+                <span>National ID is required</span>
+              }
+              @if (nationalId?.hasError('wrongNationalId')) {
+                <span>Must be exactly 14 digits</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Phone</label>
+          <input
+            type="text"
+            class="form-control custom-input"
+            formControlName="phone"
+            [class.is-invalid]="phone?.invalid && phone?.touched"
+          />
+          @if (phone?.invalid && phone?.touched) {
+            <div class="error-msg">
+              @if (phone?.hasError('required')) {
+                <span>Phone number is required</span>
+              }
+              @if (phone?.hasError('wrongPhone')) {
+                <span>Invalid Egyptian phone number</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="section-wrapper" formGroupName="StayInfo">
+      <h5 class="section-title">Stay Info</h5>
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <label class="form-label">Room Type</label>
+          <select
+            class="form-select custom-input"
+            formControlName="roomType"
+            [class.is-invalid]="roomType?.invalid && roomType?.touched"
+          >
+            <option value="">Select Room Type</option>
+            <option value="Standard">Standard</option>
+            <option value="Suite">Suite</option>
+            <option value="Deluxe">Deluxe</option>
+          </select>
+          @if (roomType?.invalid && roomType?.touched) {
+            <div class="error-msg">Room type is required</div>
+          }
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Check-in Date</label>
+          <input
+            type="date"
+            class="form-control custom-input"
+            formControlName="checkIn"
+            [class.is-invalid]="checkIn?.invalid && checkIn?.touched"
+          />
+          @if (checkIn?.invalid && checkIn?.touched) {
+            <div class="error-msg">Check-in date is required</div>
+          }
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Nights</label>
+          <input
+            type="number"
+            class="form-control custom-input"
+            formControlName="nights"
+            [class.is-invalid]="nights?.invalid && nights?.touched"
+          />
+          @if (nights?.invalid && nights?.touched) {
+            <div class="error-msg">Min stay: 1 night</div>
+          }
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h5 class="section-title">Preferences</h5>
+        <div class="preferences-list" formArrayName="preferences">
+          @for (control of Preferences.controls; track $index) {
+            <div class="input-group mb-2">
+              <input
+                type="text"
+                [formControlName]="$index"
+                class="form-control custom-input"
+                placeholder="e.g. Sea view"
+              />
+              <button
+                type="button"
+                class="btn btn-outline-danger btn-sm"
+                (click)="removePreference($index)"
+              >
+                ×
+              </button>
+            </div>
+          }
+        </div>
+        <button type="button" class="btn btn-outline-light btn-sm mt-2" (click)="addPreference()">
+          + Add Preference
+        </button>
+      </div>
+    </div>
+    <div class="section-wrapper" formGroupName="Credentials">
+      <h5 class="section-title">Credentials</h5>
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <label class="form-label">Password</label>
+          <input
+            type="password"
+            class="form-control custom-input"
+            formControlName="password"
+            [class.is-invalid]="password?.invalid && password?.touched"
+          />
+          @if (password?.invalid && password?.touched) {
+            <div class="error-msg">
+              @if (password?.hasError('required')) {
+                <span>Password is required</span>
+              }
+              @if (password?.hasError('minlength')) {
+                <span>Min 8 characters</span>
+              }
+              @if (password?.hasError('pattern')) {
+                <span>Must include Uppercase, Lowercase, Number and Special char</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Confirm Password</label>
+          <input
+            type="password"
+            class="form-control custom-input"
+            formControlName="confirmPassword"
+            [class.is-invalid]="
+              (confirmPassword?.invalid && confirmPassword?.touched) ||
+              registrationForm.get('Credentials')?.hasError('mismatch')
+            "
+          />
+
+          @if (confirmPassword?.touched) {
+            <div class="error-msg">
+              @if (confirmPassword?.hasError('required')) {
+                <span>Please confirm your password</span>
+              } @else if (registrationForm.get('Credentials')?.hasError('mismatch')) {
+                <span>Passwords do not match</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <div class="d-flex flex-column gap-2">
+        <button type="submit" class="btn btn-register" [disabled]="registrationForm.invalid">
+          Register Guest
+        </button>
+      </div>
+      <button type="button" class="btn btn-outline-light" (click)="registrationForm.reset()">
+        Reset
+      </button>
+    </div>
+  </form>
+</div>

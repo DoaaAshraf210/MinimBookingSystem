@@ -1,0 +1,80 @@
+.register-container {
+  background-color: #1a1a2e;
+  color: white;
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 40px;
+
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.section-title {
+  color: white;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  margin-top: 15px;
+  border-bottom: 1px solid #30475e;
+  padding-bottom: 5px;
+}
+
+.form-label {
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.custom-input {
+  background-color: #16213e;
+  border: 1px solid #30475e;
+  color: white;
+  padding: 10px 15px;
+}
+
+.custom-input:focus {
+  background-color: #16213e;
+  color: white;
+  border-color: #00adb5;
+  box-shadow: 0 0 8px rgba(0, 173, 181, 0.3);
+  outline: none;
+}
+
+.custom-input::placeholder {
+  color: #555;
+}
+
+.error-msg {
+  color: #e94560;
+  font-size: 0.75rem;
+  margin-top: 5px;
+}
+
+.btn-register {
+  background-color: #6f42c1;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-register:hover {
+  background-color: #6e42c1ac;
+  transform: translateY(-2px);
+}
+
+.btn-outline-light {
+  border-color: #30475e;
+  color: #fff;
+}
+
+.btn-outline-light:hover {
+  background-color: #30475e;
+  color: white;
+}
+.is-invalid {
+  border: 2px solid #e94560;
+}

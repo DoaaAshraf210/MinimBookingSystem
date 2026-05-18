@@ -1,0 +1,60 @@
+<main class="container text-secondary p-4" style="min-height: 82vh">
+  <h2 class="h5 mb-1">Room Bookings</h2>
+
+  <p class="mb-3 small text-secondary">
+    Today: {{ todayDate | date: 'mediumDate' }} <app-booking-stats></app-booking-stats>
+  </p>
+  <div class="mb-2">
+    <input
+      type="text"
+      class="form-control bg-dark text-white border-info"
+      placeholder="🎮 Type to search by guest name or room..."
+      (input)="onSearch($event)"
+    />
+    <div class="form-text text-muted mt-2 small">
+      @if (searchTerm) {
+        Showing {{ filteredBookings.length }} of {{ totalCount }} bookings matching "{{
+          searchTerm
+        }}"
+      } @else {
+        Showing all {{ totalCount }} bookings
+      }
+    </div>
+  </div>
+
+  <div class="mb-3 d-flex justify-content-between align-content-center">
+    <select
+      class="form-select form-select-lg w-25 footer-bg text-secondary"
+      style="font-size: 14px"
+      [(ngModel)]="selectedType"
+      (change)="FilterByRoomType()"
+    >
+      <option value="All">Filter by Room Type : All</option>
+      <option value="Standard">Standard</option>
+      <option value="Suite">Suite</option>
+      <option value="Deluxe">Deluxe</option>
+    </select>
+    <input
+      type="text"
+      class="form-control bg-dark text-secondary w-25 border-secondary"
+      placeholder="Quick note"
+      #quickNote
+    />
+  </div>
+
+  @for (booking of filteredBookings; track booking.id) {
+    <app-booking-card
+      [booking]="booking"
+      (cancelEvent)="cancelBooking($event)"
+      (viewEvent)="viewBooking($event)"
+    ></app-booking-card>
+  } @empty {
+    <div class="text-center p-5 footer-bg rounded-3 border border-secondary shadow-sm">
+      <i class="bi bi-calendar-x text-secondary mb-3" style="font-size: 3rem"></i>
+      <h3 class="h5 text-secondary">No active bookings found</h3>
+      <p class="text-secondary mb-0">
+        It looks like there are no guests matching this filter at the moment.
+      </p>
+    </div>
+  }
+</main>

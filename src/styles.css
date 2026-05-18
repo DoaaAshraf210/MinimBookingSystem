@@ -1,0 +1,48 @@
+body {
+  background-color: #1a1e2e;
+}
+
+.bg-dark-blue {
+  background-color: #1a1e2e;
+}
+
+.btn-purple {
+  background-color: #6f42c1;
+  color: white;
+  border: none;
+}
+
+.btn-purple:hover {
+  background-color: #59359a;
+  color: white;
+}
+
+.btn-purple:disabled {
+  background-color: #2d3446;
+  color: #4a5568;
+}
+
+.text-secondary {
+  color: #a0aec0 !important;
+}
+.footer-bg {
+  background-color: #16213e;
+}
+.nav-bg {
+  background-color: #16213e;
+}
+
+.link-active {
+  border-bottom: 2px solid #0dcaf0;
+}
+input {
+  color: white !important;
+}
+input,
+select,
+option {
+  color: #a0aec0 !important;
+}
+input::placeholder {
+  color: #a0aec0 !important;
+}

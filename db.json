@@ -1,0 +1,321 @@
+{
+  "bookings": [
+    {
+      "id": "1",
+      "guestName": "Ahmed Mohamed",
+      "email": "ahmed.mohamed@example.com",
+      "phone": "01012345678",
+      "roomNumber": 101,
+      "roomType": "Standard",
+      "price": 100,
+      "checkIn": "2026-03-20",
+      "nights": 3,
+      "status": "checked-out"
+    },
+    {
+      "id": "2",
+      "guestName": "Sara Ali",
+      "email": "sara.ali@example.com",
+      "phone": "01122334455",
+      "roomNumber": 205,
+      "roomType": "Suite",
+      "price": 400,
+      "checkIn": "2026-03-22",
+      "nights": 5,
+      "status": "confirmed"
+    },
+    {
+      "id": "3",
+      "guestName": "Omar Hassan",
+      "email": "omar.hassan@example.com",
+      "phone": "01233445566",
+      "roomNumber": 310,
+      "roomType": "Deluxe",
+      "price": 200,
+      "checkIn": "2026-03-25",
+      "nights": 2,
+      "status": "confirmed"
+    },
+    {
+      "id": "4",
+      "guestName": "Mariam Adel",
+      "email": "mariam.adel@example.com",
+      "phone": "01544556677",
+      "roomNumber": 408,
+      "roomType": "Suite",
+      "price": 400,
+      "checkIn": "2026-03-15",
+      "nights": 7,
+      "status": "checked-out"
+    },
+    {
+      "id": "5",
+      "guestName": "Yousef Khaled",
+      "email": "yousef.khaled@example.com",
+      "phone": "01099887766",
+      "roomNumber": 102,
+      "roomType": "Standard",
+      "price": 100,
+      "checkIn": "2026-03-28",
+      "nights": 1,
+      "status": "confirmed"
+    },
+    {
+      "id": "eI_cFnUUEXc",
+      "guestName": "Gregory Roach",
+      "roomNumber": 551,
+      "roomType": "Deluxe",
+      "nights": 21,
+      "price": 200,
+      "checkIn": "2026-05-14T20:39:13.889Z",
+      "status": "confirmed",
+      "email": "rytaqiqo@mailinator.com",
+      "phone": "01076381258"
+    },
+    {
+      "id": "eKONiUvh9mo",
+      "guestName": "Teegan Roberson",
+      "roomNumber": 837,
+      "roomType": "Deluxe",
+      "nights": 7,
+      "price": 200,
+      "checkIn": "2026-05-15T23:35:55.709Z",
+      "status": "confirmed",
+      "email": "miwuc@mailinator.com",
+      "phone": "01172169941"
+    },
+    {
+      "id": "A7rp2UoJhvc",
+      "guestName": "Troy Mcleod",
+      "roomNumber": 499,
+      "roomType": "Suite",
+      "nights": 4,
+      "price": 400,
+      "checkIn": "2026-05-16T14:02:38.243Z",
+      "status": "confirmed",
+      "email": "have@mailinator.com",
+      "phone": "01000000001"
+    },
+    {
+      "id": "1vb3UDGLQns",
+      "guestName": "Maggie Leach",
+      "roomNumber": 369,
+      "roomType": "Standard",
+      "nights": 22,
+      "price": 100,
+      "checkIn": "2026-05-16T17:14:52.047Z",
+      "status": "confirmed",
+      "email": "cujo@mailinator.com",
+      "phone": "01000514839"
+    },
+    {
+      "id": "62kX3Bct0YY",
+      "guestName": "Breanna Mcconnell",
+      "roomNumber": 692,
+      "roomType": "Deluxe",
+      "nights": 30,
+      "price": 200,
+      "checkIn": "2026-05-16T17:20:07.764Z",
+      "status": "confirmed",
+      "email": "puqox@mailinator.com",
+      "phone": "01001095509"
+    },
+    {
+      "id": "K0_jaEaM0W4",
+      "guestName": "Jamal Rosa",
+      "roomNumber": 349,
+      "roomType": "Standard",
+      "nights": 13,
+      "price": 100,
+      "checkIn": "2026-05-17T11:31:31.522Z",
+      "status": "confirmed",
+      "email": "qedy@mailinator.com",
+      "phone": "01000000001"
+    },
+    {
+      "id": "Od4ipJJPr44",
+      "guestName": "Xanthus Clay",
+      "roomNumber": 898,
+      "roomType": "Suite",
+      "nights": 16,
+      "price": 400,
+      "checkIn": "2026-05-17T11:32:49.237Z",
+      "status": "confirmed",
+      "email": "zokole@mailinator.com",
+      "phone": "01099216037"
+    },
+    {
+      "id": "-J-XqZI0vXM",
+      "guestName": "Jared Ashley",
+      "roomNumber": 801,
+      "roomType": "Deluxe",
+      "nights": 1,
+      "price": 200,
+      "checkIn": "2026-05-17T11:33:10.511Z",
+      "status": "confirmed",
+      "email": "cedukocu@mailinator.com",
+      "phone": "01111111111"
+    }
+  ],
+  "users": [
+    {
+      "personalInformation": {
+        "fullName": "Doaa Ashraf",
+        "email": "doaaashrafhassan210@gmail.com",
+        "nationalId": "11111111111111",
+        "phone": "01099216037"
+      },
+      "stayInfo": {
+        "roomType": "Standard",
+        "checkIn": "2026-05-26",
+        "nights": 1,
+        "preferences": [
+          "p1",
+          "p2",
+          "o3"
+        ]
+      },
+      "credentials": {
+        "password": "Doaa*123",
+        "confirmPassword": "Doaa*123"
+      },
+      "id": "Guzmm_Ke_NQ"
+    },
+    {
+      "personalInformation": {
+        "fullName": "Adipisci culpa veni",
+        "email": "pulozapibi@mailinator.com",
+        "nationalId": "22222222222222",
+        "phone": "01111111111"
+      },
+      "stayInfo": {
+        "roomType": "Deluxe",
+        "checkIn": "1971-05-08",
+        "nights": 31,
+        "preferences": [
+          "dsFSDF"
+        ]
+      },
+      "credentials": {
+        "password": "Pa$$w0rd!",
+        "confirmPassword": "Pa$$w0rd!"
+      },
+      "id": "CqmgkfTEbTI"
+    },
+    {
+      "personalInformation": {
+        "fullName": "Doaa Ashraf Hassan",
+        "email": "doaaashrafhassan210@gmail.com",
+        "nationalId": "33333333333333",
+        "phone": "01099216037"
+      },
+      "stayInfo": {
+        "roomType": "Deluxe",
+        "checkIn": "1990-05-09",
+        "nights": 98,
+        "preferences": [
+          "sdfd"
+        ]
+      },
+      "credentials": {
+        "password": "Pa$$w0rd!",
+        "confirmPassword": "Pa$$w0rd!"
+      },
+      "id": "Qn47b-zfaqU"
+    },
+    {
+      "personalInformation": {
+        "fullName": "Doaa Ashraf Hassan",
+        "email": "da210509@gmail.com",
+        "nationalId": "25585451245454",
+        "phone": "01099216037"
+      },
+      "stayInfo": {
+        "roomType": "Suite",
+        "checkIn": "1981-06-15",
+        "nights": 32,
+        "preferences": [
+          "p1"
+        ]
+      },
+      "credentials": {
+        "password": "Pa$$w0rd!",
+        "confirmPassword": "Pa$$w0rd!"
+      },
+      "id": "CqLxZL-uJ5s"
+    }
+  ],
+  "login": [
+    {
+      "email": "doaa.iti@gmail.com",
+      "password": "ITI_project2026!",
+      "token": "mock-token-h08u56r",
+      "loginAt": "2026-05-15T23:23:51.999Z",
+      "id": "vvGA0ilDm98"
+    },
+    {
+      "email": "doaaashrafhassan210@gmail.com",
+      "password": "Doaa*123",
+      "token": "mock-token-kj175lg",
+      "loginAt": "2026-05-16T00:08:01.423Z",
+      "id": "kU1fotINNOY"
+    },
+    {
+      "email": "doaaashrafhassan210@gmail.com",
+      "password": "Doaa*123",
+      "token": "mock-token-wfisv86",
+      "loginAt": "2026-05-16T00:24:34.408Z",
+      "id": "ckrFV0uZGjk"
+    },
+    {
+      "email": "doaaashrafhassan210@gmail.com",
+      "password": "Doaa*123",
+      "token": "mock-token-bdnxqln",
+      "loginAt": "2026-05-16T00:27:03.823Z",
+      "id": "-7ER8cpugQM"
+    },
+    {
+      "email": "doaaashrafhassan210@gmail.com",
+      "password": "Doaa*123",
+      "token": "mock-token-z6wip1b",
+      "loginAt": "2026-05-16T10:04:06.880Z",
+      "id": "8a1mB4XSre0"
+    },
+    {
+      "email": "doaaashrafhassan210@gmail.com",
+      "password": "Doaa*123",
+      "token": "mock-token-y2i8xby",
+      "loginAt": "2026-05-16T10:11:11.763Z",
+      "id": "m1qlDikSaVI"
+    },
+    {
+      "email": "doaaashrafhassan210@gmail.com",
+      "password": "Doaa*123",
+      "token": "mock-token-3ot6ey1",
+      "loginAt": "2026-05-16T10:12:15.055Z",
+      "id": "BHUMtsGU5v8"
+    },
+    {
+      "email": "doaaashrafhassan210@gmail.com",
+      "password": "Doaa*123",
+      "token": "mock-token-h5o2hhi",
+      "loginAt": "2026-05-16T14:01:22.372Z",
+      "id": "xvMKn_2Lh2M"
+    },
+    {
+      "email": "doaaashrafhassan210@gmail.com",
+      "password": "Doaa*123",
+      "token": "mock-token-b5vzidy",
+      "loginAt": "2026-05-16T17:15:30.737Z",
+      "id": "VM58xmluB-A"
+    },
+    {
+      "email": "doaaashrafhassan210@gmail.com",
+      "password": "Doaa*123",
+      "token": "mock-token-w42tjim",
+      "loginAt": "2026-05-17T11:40:26.279Z",
+      "id": "7chx8EJfGU4"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

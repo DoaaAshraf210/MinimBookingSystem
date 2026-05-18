@@ -1,0 +1,173 @@
+<div
+  class="details-container"
+  style="
+    color: white;
+    padding: 40px;
+    font-family: sans-serif;
+    background-color: #1a1a2e;
+    min-height: 100vh;
+    border: 1px solid #2d3446;
+    border-radius: 12px;
+    min-height: 82vh;
+  "
+>
+  <div class="d-flex">
+    <div>
+      <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 30px">
+        <button
+          routerLink="/bookings"
+          style="
+            background: #16213e;
+            border: 1px solid #30475e;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          "
+        >
+          ← Back to Bookings
+        </button>
+
+        @if (bookingDetails) {
+          <span
+            style="
+              background: #6f42c1;
+              padding: 6px 15px;
+              border-radius: 20px;
+              font-size: 0.9rem;
+              font-weight: bold;
+            "
+          >
+            {{ bookingDetails.roomType }}
+          </span>
+        }
+      </div>
+
+      @if (bookingDetails) {
+        <div class="details-content">
+          <h1 style="font-size: 2.5rem; margin-bottom: 20px; font-weight: bold">
+            {{ bookingDetails.guestName }}
+          </h1>
+
+          <div
+            style="
+              display: flex;
+              gap: 30px;
+              color: #999;
+              margin-bottom: 20px;
+              align-items: center;
+              flex-wrap: wrap;
+            "
+          >
+            <span style="display: flex; align-items: center; gap: 8px">
+              <span style="color: #6f42c1">🛏</span> Room {{ bookingDetails.roomNumber }}
+            </span>
+            <span style="display: flex; align-items: center; gap: 8px">
+              <span style="color: #00adb5">📅</span> {{ bookingDetails.checkIn }}
+            </span>
+            <span style="display: flex; align-items: center; gap: 8px">
+              <span style="color: #ff9f43">🌙</span> {{ bookingDetails.nights }} nights
+            </span>
+            <span style="display: flex; align-items: center; gap: 8px">
+              <span style="color: #28c76f">💰</span> ${{ bookingDetails.price }}/night
+            </span>
+          </div>
+
+          <!-- Status -->
+          <p style="font-size: 1.1rem; margin-bottom: 30px">
+            Status:
+            <span
+              [style.color]="bookingDetails.status === 'confirmed' ? '#28c76f' : '#e94560'"
+              style="font-weight: bold"
+            >
+              {{ bookingDetails.status | titlecase }}
+            </span>
+          </p>
+
+          <!-- Action Buttons -->
+          <div style="display: flex; gap: 15px">
+            <a
+              name=""
+              id=""
+              style="
+                background-color: #6f42c1;
+                color: white;
+                border: none;
+                padding: 12px 30px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: bold;
+                font-size: 1rem;
+                text-decoration: none;
+              "
+              routerLink="/booking/edit"
+              role="button"
+            >
+              Edit Booking</a
+            >
+
+            <button
+              (click)="onCancel()"
+              style="
+                background: none;
+                border: 1px solid #e94560;
+                color: #e94560;
+                padding: 12px 30px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: bold;
+              "
+            >
+              Cancel Booking
+            </button>
+          </div>
+
+          <!-- Total Cost Highlight -->
+          <div
+            style="
+              margin-top: 40px;
+              padding: 20px;
+              background: #16213e;
+              border-radius: 12px;
+              display: inline-block;
+              border-left: 4px solid #00adb5;
+            "
+          >
+            <p style="color: #999; margin: 0; font-size: 0.9rem">Total Stay Cost</p>
+            <h2 style="color: #00adb5; margin: 5px 0 0 0">
+              ${{ bookingDetails.price * bookingDetails.nights }}
+            </h2>
+          </div>
+        </div>
+      } @else {
+        <div style="text-align: center; padding: 50px; color: #999">
+          <p>Searching for booking details...</p>
+        </div>
+      }
+    </div>
+    <div class="register-container" style="max-width: 600px; margin: 50px auto">
+      <h3 class="text-white">Booking Details</h3>
+      <hr class="text-muted" />
+
+      <div class="mb-4">
+        <label class="form-label text-white">Guest Notes (Auto-saved state simulation)</label>
+        <textarea
+          class="form-control custom-input"
+          rows="5"
+          [(ngModel)]="notes"
+          placeholder="Type something here to test Unsaved Changes Guard..."
+        >
+        </textarea>
+      </div>
+
+      <div class="d-flex gap-2">
+        <a routerLink="/bookings" class="btn btn-outline-light mx-auto" (click)="saveNotes()"
+          >Save Changes</a
+        >
+      </div>
+    </div>
+  </div>
+</div>

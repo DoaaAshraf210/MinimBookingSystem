@@ -1,0 +1,9 @@
+.details-container {
+  color: white;
+  padding: 40px;
+  font-family: sans-serif;
+  background-color: #1a1a2e;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

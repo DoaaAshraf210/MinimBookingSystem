@@ -1,0 +1,61 @@
+<div
+  class="booking-card mb-3 p-4 shadow-sm"
+  *ngIf="booking.status !== 'checked-out'"
+  [ngStyle]="{
+    'background-color': booking.nights == 1 ? '#ff9d001f' : '#16213e',
+    'border-color': booking.nights == 1 ? '#ff9f00' : '#2d3446',
+  }"
+>
+  <div class="d-flex justify-content-between align-items-center">
+    <div class="d-flex flex-column">
+      <div class="d-flex align-items-center mb-1">
+        <span
+          class="badge rounded-pill bg-opacity-25 me-3 px-3 py-2 status-pill"
+          [ngClass]="{
+            'bg-info-subtle': booking.roomType === 'Standard',
+            'bg-danger-subtle': booking.roomType === 'Suite',
+            'bg-primary-subtle': booking.roomType === 'Deluxe',
+          }"
+        >
+          {{ booking.roomType | uppercase }}
+        </span>
+
+        <h3 class="h6 mb-0 text-white fw-bold">
+          Room {{ booking.roomNumber }} — {{ booking.guestName | uppercase }}
+        </h3>
+      </div>
+
+      <p class="mb-0 small" [style]="{ color: booking.nights == 1 ? '#ff9f00' : '#a0aec0' }">
+        {{ booking.price | currency }}/night · Check-in:
+        {{ booking.checkIn | date: 'mediumDate' }} · {{ booking.nights }} nights ·
+        <span
+          class="badge rounded-pill bg-opacity-25 px-3 py-2"
+          [ngClass]="{
+            'bg-info-subtle': booking.roomType === 'Standard',
+            'bg-danger-subtle': booking.roomType === 'Suite',
+            'bg-primary-subtle': booking.roomType === 'Deluxe',
+          }"
+        >
+          {{ booking.roomType | roomTypePrice }}
+        </span>
+      </p>
+      <div class="d-flex align-items-center">
+        <span class="status-pill" [class]="booking.status | statusBadge">
+          {{ booking.status }}
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <button
+        class="btn btn-purple px-3 fw-bold"
+        [disabled]="booking.status !== 'confirmed'"
+        (click)="ChangeStatus(booking)"
+      >
+        {{ booking.status === 'confirmed' ? 'Check In' : 'Done' }}
+      </button>
+      <button class="btn btn-info text-light px-3 fw-bold mx-2" (click)="onView()">View</button>
+      <button class="btn btn-danger px-3 fw-bold" (click)="onCancel()">Cancel</button>
+    </div>
+  </div>
+</div>

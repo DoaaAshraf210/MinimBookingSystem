@@ -1,0 +1,8 @@
+.is-invalid {
+  border: 2px solid #e94560;
+}
+.error-msg {
+  color: #e94560;
+  font-size: 0.75rem;
+  margin-top: 5px;
+}
